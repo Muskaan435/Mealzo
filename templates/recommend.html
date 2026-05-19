@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recommendations</title>
+    <link rel="stylesheet" href="../static/styles.css">
+        <link rel="icon" type="image/png" href=".//static/images/logo.png">
+
+</head>
+<body>
+
+<h2>Recommended for You 🤖</h2>
+
+{% for item in items %}
+    <p>{{ item }}</p>
+{% endfor %}
+
+</body>
+</html>

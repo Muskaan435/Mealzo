@@ -1,0 +1,145 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ================= BACKGROUND ================= */
+/* ================= BACKGROUND ================= */
+body {
+    height: 100vh;
+    background: #faf8ff; /* 🔥 more lighter pastel lavender */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ================= CARD ================= */
+.container {
+    backdrop-filter: blur(18px);
+    background: rgba(255, 252, 253, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    width: 350px;
+    text-align: center;
+
+    border: 1px solid rgba(178, 152, 231, 0.30);
+
+    box-shadow:
+        0 10px 30px rgba(91, 75, 183, 0.10);
+
+    transition: all 0.3s ease;
+}
+
+/* ================= CARD HOVER ================= */
+.container:hover {
+    transform: translateY(-3px);
+    background: #dff1f5;
+    box-shadow:
+        0 12px 35px rgba(91, 75, 183, 0.15),
+        0 0 20px rgba(223, 241, 245, 0.6);
+}
+
+/* ================= TITLE ================= */
+.container h2 {
+    color: #5b4bb7;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* ================= INPUT ================= */
+.container input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 2px solid #B298E7;
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.96);
+    color: #1f2937;
+
+    transition: 0.3s;
+}
+
+.container input::placeholder {
+    color: rgba(91, 75, 183, 0.55);
+}
+
+.container input:focus {
+    background: #ffffff;
+    border-color: #8a74d6;
+    box-shadow: 0 0 10px rgba(178, 152, 231, 0.25);
+}
+
+/* ================= BUTTON ================= */
+.container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+
+    border-radius: 25px;
+    border: 2px solid #B298E7;
+
+    background: transparent;
+    color: #6c5bbf;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* ================= BUTTON HOVER ================= */
+.container button:hover {
+    background: #5b4bb7; /* 🔥 updated */
+    border-color: #5b4bb7; /* 🔥 updated */
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(91, 75, 183, 0.35);
+    transform: translateY(-2px);
+}
+
+/* ================= SWITCH TEXT ================= */
+.switch-text {
+    margin-top: 18px;
+    text-align: center;
+    color: #4b5563;
+    font-size: 15px;
+}
+
+.switch-text a {
+    color: #5b4bb7;
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+}
+
+.switch-text a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0%;
+    height: 2px;
+    background: #5b4bb7;
+    transition: 0.3s;
+}
+
+.switch-text a:hover::after {
+    width: 100%;
+}
+
+.switch-text a:hover {
+    color: #44358f;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 400px) {
+    .container {
+        width: 90%;
+        padding: 30px;
+    }
+}

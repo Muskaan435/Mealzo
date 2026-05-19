@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Bytes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="icon" type="image/png" href=".//static/images/logo.png">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="nav-buttons">
+        <a href="/login" class="btn-outline">Login</a>
+        <a href="/register" class="btn-outline">Register</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+    <div class="hero-left">
+        <img src="{{ url_for('static', filename='images/biryani.png') }}">
+    </div>
+
+    <div class="hero-center">
+        <h1>Order Food From Your Favorite Restaurants</h1>
+        <p>Fast delivery at your doorstep</p>
+
+        <!-- SEARCH -->
+        <form action="/" method="POST" class="search-box">
+            <input 
+                type="text" 
+                name="search" 
+                value="{{ query }}" 
+                placeholder="Search dishes..." 
+                required
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        <!-- 🔍 RESULTS -->
+        {% if query %}
+        <div class="results">
+
+            {% if results %}
+                <h2>Results for "{{ query }}"</h2>
+
+                <div class="cards-container">
+                    {% for item in results %}
+                    <div class="card">
+
+                        <!-- ✅ IMAGE FROM DB -->
+                        <img 
+                            src="{{ url_for('static', filename='uploads/menu/' ~ item.restaurant_id ~ '/' ~ item.item_id ~ '.jpg') }}"
+                            onerror="this.src='https://picsum.photos/300/200'"
+                            class="card-img"
+                        >
+                        <h3>{{ item.item_name }}</h3>
+                        <p>{{ item.restaurant_name }}</p>
+
+                    </div>
+                    {% endfor %}
+                </div>
+
+            {% else %}
+                <div class="no-results">
+                    <h3>No results found 😕</h3>
+                    <p>Try something else</p>
+                </div>
+            {% endif %}
+
+        </div>
+        {% endif %}
+
+    </div>
+
+    <div class="hero-right">
+        <img src="{{ url_for('static', filename='images/pizza.png') }}">
+    </div>
+
+</div>
+
+<!-- 🔥 MOST ORDERED -->
+<div class="section">
+    <h2>🔥 Most Ordered Dishes</h2>
+
+    <div class="cards-container">
+        {% for item in most_ordered %}
+        <div class="card">
+
+            <img 
+                src="{{ url_for('static', filename='uploads/menu/' ~ item.restaurant_id ~ '/' ~ item.item_id ~ '.jpg') }}"
+                onerror="this.src='https://picsum.photos/300/200'"
+                class="card-img"
+            >           
+
+            <h3>{{ item.item_name }}</h3>
+            <p>Orders: {{ item.total_orders }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- 🏆 FAMOUS RESTAURANTS -->
+<div class="section">
+    <h2>🏆 Famous Restaurants</h2>
+
+    <div class="cards-container">
+        {% for r in famous_restaurants %}
+        <div class="card">
+
+            <img 
+              src="{{ url_for('static', filename='uploads/restaurants/' ~ r.restaurant_id ~ '.jpg') }}"
+                onerror="this.src='https://picsum.photos/300/200'"
+                class="card-img"
+            >
+
+            <h3>{{ r.name }}</h3>
+            <p>Total Orders: {{ r.total_orders }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- LOGO + BRAND -->
+        <div class="footer-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" class="footer-logo">
+            <h2>Smart Bites</h2>
+            <p>Great Food • Quick Reciepies • Happy You</p>
+        </div>
+
+        <!-- LINKS -->
+        <div class="footer-links">
+            <h4>Explore</h4>
+            <a href="/">Home</a>
+            <a href="/restaurants">Restaurants</a>
+            <a href="/orders">Orders</a>
+            <a href="/analytics">Analytics</a>
+        </div>
+
+        <!-- SUPPORT -->
+        <div class="footer-links">
+            <h4>Support</h4>
+            <a href="#">Help Center</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms</a>
+        </div>
+
+        <!-- Developers -->
+        <div class="footer-links">
+            <h4>Developed By</h4>
+            <p>Muskan Deepak Pichhode</p>
+            <p>Karti Sanjay Gaikwad</p>
+            <p>Anchal Santosh Kushwaha</p>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="footer-bottom">
+        <p>© 2026 Smart Bites. All rights reserved.</p>
+    </div>
+
+</footer>
+
+</body>
+</html>
