@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Smart Bytes</title>
+    <title>Mealzo</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
     <link rel="icon" type="image/png" href=".//static/images/logo.png">
 </head>
@@ -9,10 +9,17 @@
 
 <!-- NAVBAR -->
 <div class="navbar">
+    
+    <a href="/" class="nav-brand">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Mealzo Logo" class="nav-logo">
+        <span class="nav-title">Mealzo</span>
+    </a>
+
     <div class="nav-buttons">
         <a href="/login" class="btn-outline">Login</a>
         <a href="/register" class="btn-outline">Register</a>
     </div>
+    
 </div>
 
 <!-- HERO -->
@@ -130,7 +137,7 @@
         <!-- LOGO + BRAND -->
         <div class="footer-brand">
             <img src="{{ url_for('static', filename='images/logo.png') }}" class="footer-logo">
-            <h2>Smart Bites</h2>
+            <h2>Mealzo</h2>
             <p>Great Food • Quick Reciepies • Happy You</p>
         </div>
 
@@ -156,15 +163,13 @@
         <div class="footer-links">
             <h4>Developed By</h4>
             <p>Muskan Deepak Pichhode</p>
-            <p>Karti Sanjay Gaikwad</p>
-            <p>Anchal Santosh Kushwaha</p>
         </div>
 
     </div>
 
     <!-- BOTTOM -->
     <div class="footer-bottom">
-        <p>© 2026 Smart Bites. All rights reserved.</p>
+        <p>© 2026 Mealzo. All rights reserved.</p>
     </div>
 
 </footer>

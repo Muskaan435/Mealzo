@@ -1,31 +1,32 @@
-/* BODY */
+/* ================= BODY ================= */
 body {
     font-family: 'Poppins', sans-serif;
-    background: #faf8ff; /* 🔥 more lighter pastel lavender */
+    background: var(--bg-main);
     background-attachment: fixed;
 }
 
-/* HEADER */
+/* ================= HEADER ================= */
 .header {
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
     padding: 15px;
+    margin-top: 30px;
 }
 
 .title {
     font-size: 26px;
-    color: #5b4bb7;
+    color: var(--primary);
 }
 
-/* BACK BUTTON */
+/* ================= BACK BUTTON ================= */
 .back-btn {
     position: absolute;
     left: 20px;
     text-decoration: none;
-    border: 2px solid #B298E7;
-    color: #6c5bbf;
+    border: 2px solid var(--primary-light);
+    color: var(--primary);
     padding: 6px 14px;
     border-radius: 20px;
     font-size: 14px;
@@ -33,101 +34,98 @@ body {
     transition: 0.3s;
 }
 
-/* 🔥 FIXED HOVER */
 .back-btn:hover {
-    background: #5b4bb7; /* 🔥 header/text color */
-    color: white;
-    box-shadow: 0 6px 14px rgba(91, 75, 183, 0.35);
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+    box-shadow: var(--shadow-btn-hover);
 }
 
-/* CONTAINER */
-.orders-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 25px;
-    padding: 20px;
-}
-
-/* CARD */
+/* ================= CARD ================= */
 .order-card {
-    background: rgba(255, 252, 253, 0.9);
-    color: #2f2a44;
+    background: var(--bg-card);
+    color: var(--text-dark);
     padding: 20px;
     width: 260px;
     border-radius: 14px;
-    border: 1px solid rgba(178, 152, 231, 0.25);
-    box-shadow: 0 6px 18px rgba(91, 75, 183, 0.08);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-card-base);
     transition: all 0.3s ease;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
-/* TEXT */
+/* ================= TEXT ================= */
 .order-card p {
     margin: 8px 0;
-    color: #4b5563;
+    color: var(--text-light);
 }
 
 .order-card span {
     font-weight: bold;
-    color: #5b4bb7;
+    color: var(--primary);
 }
 
-/* ITEMS */
+/* ================= ITEMS ================= */
 .items-list {
     margin-top: 8px;
 }
 
 .item-row {
     padding: 5px 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--card-border);
     font-size: 14px;
-    color: #4b5563;
+    color: var(--text-light);
 }
 
 .single-item {
     margin-top: 6px;
     font-size: 14px;
-    color: #4b5563;
+    color: var(--text-light);
 }
 
-/* TOTAL */
+/* ================= TOTAL ================= */
 .total {
     margin-top: auto;
     font-weight: bold;
-    color: #6c5bbf;
+    color: var(--primary);
     font-size: 16px;
 }
 
-/* ===== ALTERNATING HOVER COLORS ===== */
+/* ================= ALTERNATING HOVER COLORS ================= */
 
 /* ODD = BLUE */
 .order-card:nth-child(odd):hover {
     transform: translateY(-8px) scale(1.02);
-    background: rgba(184, 227, 233, 0.50);
-    border-color: rgba(184, 227, 233, 0.95);
-    box-shadow:
-        0 12px 26px rgba(184, 227, 233, 0.25),
-        0 0 20px rgba(184, 227, 233, 0.22);
+    background: var(--blue-hover);
+    border-color: var(--blue-border);
+    box-shadow: var(--shadow-blue);
 }
 
 /* EVEN = PINK */
 .order-card:nth-child(even):hover {
     transform: translateY(-8px) scale(1.02);
-    background: rgba(245, 184, 213, 0.45);
-    border-color: rgba(245, 184, 213, 0.90);
-    box-shadow:
-        0 12px 26px rgba(245, 184, 213, 0.25),
-        0 0 20px rgba(245, 184, 213, 0.22);
+    background: var(--pink-hover);
+    border-color: var(--pink-border);
+    box-shadow: var(--shadow-pink);
 }
 
-/* TEXT ON HOVER */
+/* ================= TEXT ON HOVER ================= */
 .order-card:hover p,
 .order-card:hover span,
 .order-card:hover .item-row,
 .order-card:hover .single-item,
 .order-card:hover .total {
-    color: #2f2a44;
+    color: var(--text-dark);
+}
+
+/* ================= CONTAINER ================= */
+.orders-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    margin-top: 40px; /* 🔥 This pushes all the cards beautifully down the page! */
 }

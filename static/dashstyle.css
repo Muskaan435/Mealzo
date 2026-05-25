@@ -8,26 +8,27 @@
 /* BODY */
 body {
     font-family: 'Poppins', sans-serif;
-    background: #faf8ff;
+    background: var(--bg-main);
     background-attachment: fixed;
+    color: var(--text-dark);
 }
 
 /* HEADER / NAVBAR FIX */
 .header,
 .navbar {
     width: 100%;
-    background: #5b4bb7 !important;
-    color: white !important;
+    background: var(--primary) !important;
+    color: var(--white) !important;
     padding: 15px 20px;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    box-shadow: 0 4px 12px rgba(91, 75, 183, 0.18);
+    box-shadow: var(--shadow-card-base);
 }
 
 .title {
-    color: white;
+    color: var(--white);
 }
 
 .menu-btn {
@@ -35,7 +36,7 @@ body {
     left: 20px;
     font-size: 22px;
     cursor: pointer;
-    color: white;
+    color: var(--white);
 }
 
 /* SIDEBAR */
@@ -45,9 +46,9 @@ body {
     top: 0;
     width: 260px;
     height: 100%;
-    background: rgba(255, 252, 253, 0.95);
+    background: var(--bg-card);
     padding: 20px;
-    box-shadow: 2px 0 20px rgba(91, 75, 183, 0.12);
+    box-shadow: 2px 0 20px rgba(42, 75, 107, 0.1); /* Kept explicit for specific directional shadow */
     transition: 0.3s;
     display: flex;
     flex-direction: column;
@@ -64,7 +65,7 @@ body {
     top: 15px;
     font-size: 20px;
     cursor: pointer;
-    color: #5b4bb7;
+    color: var(--primary);
 }
 
 /* USER INFO */
@@ -72,9 +73,9 @@ body {
     margin-top: 30px;
     font-size: 18px;
     padding: 10px;
-    background: rgba(184, 227, 233, 0.35);
+    background: var(--blue-hover);
     border-radius: 8px;
-    color: #374151;
+    color: var(--text-dark);
 }
 
 /* MENU */
@@ -85,7 +86,7 @@ body {
 .sidebar a {
     display: block;
     text-decoration: none;
-    color: #5b4bb7;
+    color: var(--primary);
     margin: 10px 0;
     padding: 10px;
     border-radius: 8px;
@@ -93,7 +94,7 @@ body {
 }
 
 .sidebar a:hover {
-    background: rgba(245, 184, 213, 0.25);
+    background: var(--pink-hover);
     transform: translateX(5px);
 }
 
@@ -103,7 +104,7 @@ body {
 }
 
 .logout {
-    color: #6c5bbf;
+    color: var(--primary);
     font-weight: bold;
 }
 
@@ -118,12 +119,13 @@ body {
 .welcome {
     font-size: 18px;
     margin-bottom: 5px;
-    color: #5b4bb7;
+    color: var(--primary);
 }
 
 .container h3 {
     margin: 10px 0 15px;
-    color: #5b4bb7;
+    color: var(--primary);
+    margin-top: 3%;
 }
 
 /* GRID */
@@ -142,13 +144,13 @@ body {
 
 /* CARD */
 .card {
-    background: rgba(255, 252, 253, 0.88);
+    background: var(--bg-card);
     padding: 15px;
     border-radius: 12px;
     text-align: center;
-    border: 1px solid rgba(178, 152, 231, 0.28);
-    box-shadow: 0 6px 18px rgba(91, 75, 183, 0.08);
-    transition: all 0.3s ease;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-card-base);
+    transition: all 0.3s ease;    
 }
 
 /* IMAGE */
@@ -169,49 +171,28 @@ body {
 
 /* TEXT */
 .card h3 {
-    color: #5b4bb7;
+    color: var(--primary);
 }
 
 .card p {
-    color: #4b5563;
+    color: var(--text-light);
 }
 
 /* GRID HOVER */
-.grid .card-link:nth-child(4n+1) .card:hover {
+.grid .card-link:nth-child(odd) .card:hover {
     transform: translateY(-6px);
-    background: rgba(245, 184, 213, 0.45);
-    border-color: rgba(245, 184, 213, 0.9);
-    box-shadow:
-        0 12px 26px rgba(245, 184, 213, 0.25),
-        0 0 20px rgba(245, 184, 213, 0.22);
+    background: var(--pink-hover);
+    border-color: var(--pink-border);
+    box-shadow: var(--shadow-pink);
 }
 
-.grid .card-link:nth-child(4n+2) .card:hover {
+.grid .card-link:nth-child(even) .card:hover {
     transform: translateY(-6px);
-    background: rgba(184, 227, 233, 0.50);
-    border-color: rgba(184, 227, 233, 0.95);
-    box-shadow:
-        0 12px 26px rgba(184, 227, 233, 0.25),
-        0 0 20px rgba(184, 227, 233, 0.22);
+    background: var(--blue-hover);
+    border-color: var(--blue-border);
+    box-shadow: var(--shadow-blue);
 }
 
-.grid .card-link:nth-child(4n+3) .card:hover {
-    transform: translateY(-6px);
-    background: rgba(245, 184, 213, 0.45);
-    border-color: rgba(245, 184, 213, 0.9);
-    box-shadow:
-        0 12px 26px rgba(245, 184, 213, 0.25),
-        0 0 20px rgba(245, 184, 213, 0.22);
-}
-
-.grid .card-link:nth-child(4n) .card:hover {
-    transform: translateY(-6px);
-    background: rgba(184, 227, 233, 0.50);
-    border-color: rgba(184, 227, 233, 0.95);
-    box-shadow:
-        0 12px 26px rgba(184, 227, 233, 0.25),
-        0 0 20px rgba(184, 227, 233, 0.22);
-}
 
 /* SCROLL */
 .scroll-container {
@@ -228,57 +209,35 @@ body {
 /* SCROLL CARD */
 .scroll-card {
     min-width: 220px;
-    background: rgba(255, 252, 253, 0.88);
+    background: var(--bg-card);
     padding: 15px;
     border-radius: 12px;
     text-align: center;
-    border: 1px solid rgba(178, 152, 231, 0.28);
-    box-shadow: 0 6px 16px rgba(91, 75, 183, 0.08);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-card-base);
     flex-shrink: 0;
     transition: all 0.3s ease;
 }
 
 /* SCROLL HOVER */
-.scroll-container .card-link:nth-child(4n+1) .scroll-card:hover {
+.scroll-container .card-link:nth-child(odd) .scroll-card:hover {
     transform: translateY(-6px);
-    background: rgba(245, 184, 213, 0.45);
-    border-color: rgba(245, 184, 213, 0.9);
-    box-shadow:
-        0 12px 26px rgba(245, 184, 213, 0.25),
-        0 0 20px rgba(245, 184, 213, 0.22);
+    background: var(--pink-hover);
+    border-color: var(--pink-border);
+    box-shadow: var(--shadow-pink);
 }
 
-.scroll-container .card-link:nth-child(4n+2) .scroll-card:hover {
+.scroll-container .card-link:nth-child(even) .scroll-card:hover {
     transform: translateY(-6px);
-    background: rgba(184, 227, 233, 0.50);
-    border-color: rgba(184, 227, 233, 0.95);
-    box-shadow:
-        0 12px 26px rgba(184, 227, 233, 0.25),
-        0 0 20px rgba(184, 227, 233, 0.22);
-}
-
-.scroll-container .card-link:nth-child(4n+3) .scroll-card:hover {
-    transform: translateY(-6px);
-    background: rgba(245, 184, 213, 0.45);
-    border-color: rgba(245, 184, 213, 0.9);
-    box-shadow:
-        0 12px 26px rgba(245, 184, 213, 0.25),
-        0 0 20px rgba(245, 184, 213, 0.22);
-}
-
-.scroll-container .card-link:nth-child(4n) .scroll-card:hover {
-    transform: translateY(-6px);
-    background: rgba(184, 227, 233, 0.50);
-    border-color: rgba(184, 227, 233, 0.95);
-    box-shadow:
-        0 12px 26px rgba(184, 227, 233, 0.25),
-        0 0 20px rgba(184, 227, 233, 0.22);
+    background: var(--blue-hover);
+    border-color: var(--blue-border);
+    box-shadow: var(--shadow-blue);
 }
 
 /* VIEW MORE */
 .view-more {
     font-weight: bold;
-    color: #6c5bbf;
+    color: var(--primary);
 }
 
 /* IMAGE GRID */
@@ -312,4 +271,141 @@ body {
     .header {
         padding: 14px 16px;
     }
+}
+
+/* ================= GRID ================= */
+.grid {
+    display: grid;
+    /* 🔥 This is the magic line that stops the shrinking! */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* ================= LINK ================= */
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    /* Flex makes sure the link container stretches full height */
+    display: flex; 
+    height: 100%;
+}
+
+/* ================= CARD ================= */
+.card {
+    background: var(--bg-card);
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-card-base);
+    transition: all 0.3s ease;
+    
+    /* Flex ensures inner contents align perfectly even if heights differ */
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+/* ================= IMAGE ================= */
+.card img,
+.scroll-card img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.card img {
+    height: 160px; /* Slightly taller for a better look */
+}
+
+.scroll-card img {
+    height: 130px;
+}
+
+/* ================= TEXT ================= */
+.card h3 {
+    color: var(--primary);
+    margin-top: auto; /* Pushes the text nicely to the bottom if images vary */
+    margin-bottom: 5px;
+}
+
+.card p {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* ================= SCROLL ================= */
+.scroll-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* 🔥 This stops the overlapping! Forces links to keep their size */
+.scroll-container .card-link {
+    flex-shrink: 0;
+}
+
+/* ================= SCROLL CARD ================= */
+.scroll-card {
+    min-width: 220px;
+    background: var(--bg-card);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-card-base);
+    transition: all 0.3s ease;
+    
+    /* Makes sure it behaves like the other grid cards */
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+/* (Keep your existing SCROLL HOVER rules right here) */
+
+.scroll-container .card-link:nth-child(odd) .scroll-card:hover {
+    transform: translateY(-6px);
+    background: var(--pink-hover);
+    border-color: var(--pink-border);
+    box-shadow: var(--shadow-pink);
+}
+
+.scroll-container .card-link:nth-child(even) .scroll-card:hover {
+    transform: translateY(-6px);
+    background: var(--blue-hover);
+    border-color: var(--blue-border);
+    box-shadow: var(--shadow-blue);
+}
+
+/* ================= VIEW MORE ================= */
+.view-more {
+    font-weight: bold;
+    color: var(--primary);
+    justify-content: center; /* Centers the text vertically */
+}
+
+/* ================= IMAGE GRID ================= */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+/* 🔥 Fixes the mini images from looking broken/stretched */
+.image-grid img {
+    width: 100%;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
 }

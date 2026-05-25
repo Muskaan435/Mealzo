@@ -1,45 +1,56 @@
-/* BODY */
+/* ================= BODY ================= */
 body {
     font-family: 'Poppins', sans-serif;
-    background: #fffdfb; /* 🔥 updated */
+    background: var(--bg-main);
     background-attachment: fixed;
+    color: var(--text-dark);
 }
 
 h2 {
     text-align: center;
     margin-bottom: 40px;
-    color: #5b4bb7;
+    margin-top: 30px;
+    color: var(--primary);
+    font-size: 28px;
 }
 
-/* GRID */
+/* ================= GRID ================= */
 .container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    /* 🔥 The magic line that prevents squishing! */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 35px;
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px 30px;
 }
 
-/* CARD LINK */
+/* ================= CARD LINK ================= */
 .card-link {
     text-decoration: none;
     color: inherit;
-    display: block;
+    display: flex;
+    height: 100%;
 }
 
-/* CARD */
+/* ================= CARD ================= */
 .card {
-    background: rgba(255, 252, 253, 0.9);
-    border: 1px solid rgba(178, 152, 231, 0.25);
+    background: var(--bg-card);
+    border: 1px solid var(--card-border);
     border-radius: 16px;
     padding: 16px;
-    box-shadow: 0 6px 15px rgba(91, 75, 183, 0.10);
+    box-shadow: var(--shadow-card-base);
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    
+    /* Flex ensures inner contents align perfectly even if heights differ */
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
 }
 
-/* IMAGE */
+/* ================= IMAGE ================= */
 .card img {
     width: 100%;
     height: 170px;
@@ -55,26 +66,27 @@ h2 {
     transform: scale(1.04);
 }
 
-/* TEXT */
+/* ================= TEXT ================= */
 .card h3 {
     margin: 0 0 8px 0;
-    color: #5b4bb7;
+    color: var(--primary);
+    margin-top: auto; /* Pushes the text to the bottom cleanly */
 }
 
 .card p {
     margin: 0 0 6px 0;
-    color: #4b5563;
+    color: var(--text-light);
     font-size: 14px;
 }
 
-/* BUTTON */
+/* ================= BUTTON ================= */
 .card a {
     display: block;
     margin: 14px 0 4px;
     text-align: center;
     text-decoration: none;
-    border: 2px solid #B298E7;
-    color: #6c5bbf;
+    border: 2px solid var(--primary-light);
+    color: var(--primary);
     background: transparent;
     padding: 10px;
     border-radius: 25px;
@@ -83,43 +95,40 @@ h2 {
 }
 
 .card a:hover {
-    background: #B298E7;
-    color: white;
-    box-shadow: 0 6px 14px rgba(178, 152, 231, 0.35);
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+    box-shadow: var(--shadow-btn-hover);
 }
 
-/* ===== ALTERNATING CARD HOVER PATTERN ===== */
+/* ================= ALTERNATING CARD HOVER PATTERN ================= */
 
 /* ODD = BLUE */
 .container .card-link:nth-child(odd) .card:hover {
     transform: translateY(-8px);
-    background: rgba(184, 227, 233, 0.50);
-    border-color: rgba(184, 227, 233, 0.95);
-    box-shadow:
-        0 15px 30px rgba(184, 227, 233, 0.25),
-        0 0 20px rgba(184, 227, 233, 0.22);
+    background: var(--blue-hover);
+    border-color: var(--blue-border);
+    box-shadow: var(--shadow-blue);
 }
 
 /* EVEN = PINK */
 .container .card-link:nth-child(even) .card:hover {
     transform: translateY(-8px);
-    background: rgba(245, 184, 213, 0.45);
-    border-color: rgba(245, 184, 213, 0.90);
-    box-shadow:
-        0 15px 30px rgba(245, 184, 213, 0.25),
-        0 0 20px rgba(245, 184, 213, 0.22);
+    background: var(--pink-hover);
+    border-color: var(--pink-border);
+    box-shadow: var(--shadow-pink);
 }
 
-/* BACK BUTTON */
+/* ================= BACK BUTTON ================= */
 .back-btn {
     position: fixed;
     top: 20px;
     left: 20px;
     z-index: 1000;
 
-    border: 2px solid #B298E7;
-    color: #6c5bbf;
-    background: rgba(255, 255, 255, 0.35);
+    border: 2px solid var(--primary-light);
+    color: var(--primary);
+    background: var(--bg-transparent-heavy);
     padding: 8px 15px;
     border-radius: 20px;
     text-decoration: none;
@@ -127,21 +136,16 @@ h2 {
     transition: 0.3s;
 }
 
-/* 🔥 UPDATED HOVER */
+/* HOVER */
 .back-btn:hover {
-    background: #5b4bb7; /* 🔥 text/header color */
-    color: white;
-    box-shadow: 0 6px 14px rgba(91, 75, 183, 0.35);
+    background: var(--primary); 
+    border-color: var(--primary);
+    color: var(--white);
+    box-shadow: var(--shadow-btn-hover);
     transform: translateX(-3px);
 }
 
-/* RESPONSIVE */
-@media (max-width: 900px) {
-    .container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
+/* ================= RESPONSIVE ================= */
 @media (max-width: 600px) {
     .container {
         grid-template-columns: 1fr;

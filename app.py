@@ -15,7 +15,7 @@ db = mysql.connector.connect(
     host="localhost",
     user="root",
     password="",
-    database="food_delivery"
+    database="Mealzo"
 )
 
 cursor = db.cursor(buffered=True)

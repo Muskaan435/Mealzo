@@ -1,22 +1,23 @@
-/* ===== BASE ===== */
+/* ================= BASE ================= */
 body {
     font-family: 'Poppins', sans-serif;
-    background: #faf8ff;
+    background: var(--bg-main);
     background-attachment: fixed;
+    color: var(--text-dark);
     margin: 0;
     overflow: hidden;
 }
 
-/* ===== HEADER ===== */
+/* ================= HEADER ================= */
 h1 {
     text-align: center;
     margin-top: 50px;
     margin-bottom: 10px;
     font-size: 30px;
-    color: #5b4bb7;
+    color: var(--primary);
 }
 
-/* ===== LAYOUT ===== */
+/* ================= LAYOUT ================= */
 .dashboard {
     display: flex;
     height: calc(100vh - 70px);
@@ -25,7 +26,7 @@ h1 {
     overflow: hidden;
 }
 
-/* ===== LEFT ===== */
+/* ================= LEFT ================= */
 .left {
     flex: 1;
     display: flex;
@@ -34,7 +35,7 @@ h1 {
     justify-content: center;
 }
 
-/* ===== RIGHT ===== */
+/* ================= RIGHT ================= */
 .right {
     flex: 1.35;
     display: flex;
@@ -42,78 +43,81 @@ h1 {
     align-items: center;
 }
 
-/* ===== STATS ===== */
+/* ================= STATS ================= */
 .stat-card {
     flex: 1;
     padding: 20px;
     border-radius: 14px;
-    color: #2f2a44;
+    color: var(--text-dark);
     text-align: center;
-    border: 1px solid rgba(178, 152, 231, 0.28);
-    box-shadow: 0 8px 20px rgba(91, 75, 183, 0.08);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-card-base);
     transition: all 0.3s ease;
+    height: 90px;
 }
 
 /* first left card = fixed blue */
 .left .stat-card {
-    background: rgba(184, 227, 233, 0.50);
-    border-color: rgba(184, 227, 233, 0.95);
+    background: var(--blue-hover);
+    border-color: var(--blue-border);
 }
 
 /* hover removed */
 .left .stat-card:hover {
     transform: none;
-    box-shadow: 0 8px 20px rgba(91, 75, 183, 0.08);
+    box-shadow: var(--shadow-card-base);
 }
 
-/* ===== CARD ===== */
+/* ================= CARD ================= */
 .card {
     padding: 18px;
     border-radius: 14px;
-    background: rgba(245, 184, 213, 0.45);
-    border: 1px solid rgba(245, 184, 213, 0.90);
-    box-shadow: 0 8px 20px rgba(91, 75, 183, 0.08);
+    background: var(--pink-hover);
+    border: 1px solid var(--pink-border);
+    box-shadow: var(--shadow-card-base);
     transition: all 0.3s ease;
+    width: 100%;
 }
 
 /* hover removed */
 .left .card:hover {
     transform: none;
-    box-shadow: 0 8px 20px rgba(91, 75, 183, 0.08);
+    box-shadow: var(--shadow-card-base);
 }
 
-/* ===== ITEMS ===== */
+/* ================= ITEMS ================= */
 .item-row {
     display: flex;
     justify-content: space-between;
     padding: 10px 0;
-    border-bottom: 1px solid rgba(178, 152, 231, 0.25);
+    border-bottom: 1px solid var(--card-border);
+    height: 50px;
 }
 
 .item-row span {
-    color: #4b5563;
+    color: var(--text-light);
 }
 
 .item-row b {
-    color: #5b4bb7;
+    color: var(--primary);
 }
 
-/* ===== CHART CARD ===== */
+/* ================= CHART CARD ================= */
 .chart-card {
-    width: 500px;   /* smaller card */
-    height: 430px;  /* smaller card */
+    width: 550px;   /* smaller card */
+    height: 480px;  /* smaller card */
     padding: 14px 16px;
     border-radius: 24px;
-    background: rgba(255, 252, 253, 0.96);
-    border: 1px solid rgba(178, 152, 231, 0.22);
-    box-shadow: 0 0 25px rgba(178, 152, 231, 0.18);
+    background: var(--bg-card);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-card-base);
     box-sizing: border-box;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* ===== DONUT ===== */
+/* ================= DONUT ================= */
 canvas {
     width: 100% !important;
     height: 100% !important;
@@ -122,7 +126,7 @@ canvas {
     box-shadow: none;
 }
 
-/* ===== BACK BUTTON ===== */
+/* ================= BACK BUTTON ================= */
 .back-btn {
     position: absolute;
     top: 20px;
@@ -131,15 +135,16 @@ canvas {
     font-size: 14px;
     padding: 8px 14px;
     border-radius: 20px;
-    border: 2px solid #B298E7;
-    color: #6c5bbf;
+    border: 2px solid var(--primary-light);
+    color: var(--primary);
     background: transparent;
     transition: 0.3s;
 }
 
 .back-btn:hover {
-    background: #5b4bb7;
-    color: white;
-    box-shadow: 0 6px 14px rgba(91, 75, 183, 0.35);
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+    box-shadow: var(--shadow-btn-hover);
     transform: translateX(-3px);
 }

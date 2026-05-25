@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Dashboard</title>
+    <title>Mealzo-Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
     <link rel="stylesheet" href="../static/dashstyle.css">
-        <link rel="icon" type="image/png" href=".//static/images/logo.png">
-
+    <link rel="icon" type="image/png" href=".//static/images/logo.png">
 </head>
 <body>
 
-<!-- HEADER -->
 <div class="header">
     <div class="menu-btn" onclick="toggleMenu()">☰</div>
-    <h2 class="title">Welcome Back</h2>
+    <h2 class="title">Welcome Back to Mealzo " {{ name }} "</h2>
 </div>
 
-<!-- SIDEBAR -->
 <div id="sidebar" class="sidebar">
 
     <div class="sidebar-top">
@@ -22,41 +20,34 @@
     </div>
 
     <div class="user-info">
-        Hello, <b>{{ name }}</b> 👋
+        Hello, <b>{{ name }}</b>
     </div>
 
     <div class="menu-items">
-        <a href="/orders">📦 Previous Orders</a>
-        <a href="/restaurants">🍽️ Restaurants</a>
-        <a href="/analytics">📊 Analytics</a>
+        <a href="/orders">Previous Orders</a>
+        <a href="/restaurants">Restaurants</a>
+        <a href="/analytics">Analytics</a>
     </div>
 
     <div class="logout-container">
-        <a href="/logout" class="logout">🚪 Logout</a>
+        <a href="/logout" class="logout">Logout</a>
     </div>
 
 </div>
 
-<!-- MAIN -->
 <div class="container">
 
-    <div class="welcome">
-        Hello, <b>{{ name }}</b> 👋
-    </div>
-
     {% if fav_category %}
-    <h3>Because you like {{ fav_category }} 🍴</h3>
+    <h3>Because you like {{ fav_category }}</h3>
     {% else %}
-    <h3>Top Picks For You 🎯</h3>
+    <h3>Top Picks For You</h3>
     {% endif %}
 
-    <!-- 🔥 RECOMMENDED RESTAURANTS -->
     <div class="grid">
     {% for r in recommended %}
     <a href="/menu/{{ r[0] }}" class="card-link">
         <div class="card">
 
-            <!-- ✅ Dynamic Image -->
             <img src="{{ url_for('static', filename='uploads/restaurants/' ~ r[0] ~ '.jpg') }}"
                  onerror="this.src='https://picsum.photos/400/300'"
                  alt="{{ r[1] }}">
@@ -68,8 +59,7 @@
     {% endfor %}
     </div>
 
-    <!-- 🔥 OUR RESTAURANTS -->
-    <h3>Our Restaurants 🍽️</h3>
+    <h3>Our Restaurants</h3>
 
     <div class="scroll-container">
 
@@ -77,7 +67,6 @@
         <a href="/menu/{{ r[0] }}" class="card-link">
             <div class="scroll-card">
 
-                <!-- ✅ Dynamic Image -->
                 <img src="{{ url_for('static', filename='uploads/restaurants/' ~ r[0] ~ '.jpg') }}"
                      onerror="this.src='https://picsum.photos/400/300'"
                      alt="{{ r[1] }}">
@@ -88,7 +77,6 @@
         </a>
         {% endfor %}
 
-        <!-- VIEW MORE -->
         <a href="/restaurants" class="card-link">
             <div class="scroll-card view-more">
                 <div class="image-grid">
@@ -109,7 +97,6 @@
 function toggleMenu() {
     document.getElementById("sidebar").classList.toggle("active");
 }
-
 </script>
 
 </body>
