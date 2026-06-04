@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mealzo Admin</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<h1>Mealzo Admin Dashboard</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h2>{{ users }}</h2>
+        <p>Total Users</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ restaurants }}</h2>
+        <p>Restaurants</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ orders }}</h2>
+        <p>Orders</p>
+    </div>
+
+</div>
+
+<a href="/admin/restaurants">
+    Manage Restaurants
+</a>
+
+</body>
+</html>

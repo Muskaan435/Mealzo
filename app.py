@@ -134,7 +134,11 @@ def login():
         password = request.form.get('password')
 
         cursor.execute(
-            "SELECT * FROM users WHERE email=%s AND password=%s",
+            """
+            SELECT user_id,name,role
+            FROM users
+            WHERE email=%s AND password=%s
+            """,
             (email, password)
         )
         user = cursor.fetchone()
@@ -142,8 +146,12 @@ def login():
         if user:
             session['user_id'] = user[0]
             session['user_name'] = user[1]
+            session['role'] = user[2]
 
             session['clear_cart'] = True
+
+            if user[2] == "admin":
+                return redirect('/admin')
 
             return redirect('/dashboard')
         else:
@@ -407,6 +415,51 @@ def analytics():
 def cart():
     return render_template('cart.html')
 
+# ================= Admin =================
+@app.route('/admin')
+def admin():
+
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    if session.get('role') != 'admin':
+        return redirect('/dashboard')
+
+    cursor.execute("SELECT COUNT(*) FROM users")
+    total_users = cursor.fetchone()[0]
+
+    cursor.execute("SELECT COUNT(*) FROM restaurants")
+    total_restaurants = cursor.fetchone()[0]
+
+    cursor.execute("SELECT COUNT(*) FROM orders")
+    total_orders = cursor.fetchone()[0]
+
+    return render_template(
+        'admin.html',
+        users=total_users,
+        restaurants=total_restaurants,
+        orders=total_orders
+    )
+
+# ================= admin-Restraunt =================
+@app.route('/admin/restaurants')
+def admin_restaurants():
+
+    if session.get('role') != 'admin':
+        return redirect('/dashboard')
+
+    cursor.execute("""
+        SELECT restaurant_id,name,location
+        FROM restaurants
+        ORDER BY restaurant_id
+    """)
+
+    restaurants = cursor.fetchall()
+
+    return render_template(
+        'admin_restaurants.html',
+        restaurants=restaurants
+    )
 # ================= RUN =================
 if __name__ == '__main__':
     app.run(debug=True)
