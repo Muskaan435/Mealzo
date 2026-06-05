@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request, redirect, session
 import mysql.connector
 import random
+import os
+from werkzeug.utils import secure_filename
 
 from recipes import get_lazy_recipe
 # ML imports
@@ -460,6 +462,76 @@ def admin_restaurants():
         'admin_restaurants.html',
         restaurants=restaurants
     )
+
+# ================= ADD-RESTRAUNT =================
+
+@app.route('/admin/add-restaurant', methods=['GET', 'POST'])
+def add_restaurant():
+
+    if session.get('role') != 'admin':
+        return redirect('/dashboard')
+
+    if request.method == 'POST':
+
+        name = request.form.get('name')
+        location = request.form.get('location')
+
+        cursor.execute(
+            """
+            INSERT INTO restaurants(name,location)
+            VALUES(%s,%s)
+            """,
+            (name, location)
+        )
+
+        db.commit()
+
+        restaurant_id = cursor.lastrowid
+
+        image = request.files.get('image')
+
+        if image and image.filename != "":
+
+            image_path = os.path.join(
+                "static",
+                "uploads",
+                "restaurants",
+                f"{restaurant_id}.jpg"
+            )
+
+            image.save(image_path)
+
+        return redirect('/admin/restaurants')
+
+    return render_template('add_restaurant.html')
+
+# ================= ADMIN-DELETE_RESTRAUNT =================
+
+@app.route('/admin/delete-restaurant/<int:id>')
+def delete_restaurant(id):
+
+    if session.get('role') != 'admin':
+        return redirect('/dashboard')
+
+    image_path = f"static/uploads/restaurants/{id}.jpg"
+
+    if os.path.exists(image_path):
+        os.remove(image_path)
+
+    cursor.execute(
+        "DELETE FROM menu WHERE restaurant_id=%s",
+        (id,)
+    )
+
+    cursor.execute(
+        "DELETE FROM restaurants WHERE restaurant_id=%s",
+        (id,)
+    )
+
+    db.commit()
+
+    return redirect('/admin/restaurants')
+
 # ================= RUN =================
 if __name__ == '__main__':
     app.run(debug=True)

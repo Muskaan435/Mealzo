@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Restaurant</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<h1>Add Restaurant</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Restaurant Name"
+        required>
+
+    <input
+        type="text"
+        name="location"
+        placeholder="Location"
+        required>
+
+    <input
+        type="file"
+        name="image"
+        accept="image/*"
+        required>
+
+    <button type="submit">
+        Add Restaurant
+    </button>
+
+</form>
+</body>
+</html>
