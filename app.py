@@ -488,6 +488,15 @@ def add_restaurant():
 
         restaurant_id = cursor.lastrowid
 
+        menu_folder = os.path.join(
+            "static",
+            "uploads",
+            "menu",
+            str(restaurant_id)
+        )
+
+        os.makedirs(menu_folder, exist_ok=True)
+
         image = request.files.get('image')
 
         if image and image.filename != "":
@@ -498,8 +507,7 @@ def add_restaurant():
                 "restaurants",
                 f"{restaurant_id}.jpg"
             )
-
-            image.save(image_path)
+            image.save(image_path)          
 
         return redirect('/admin/restaurants')
 
@@ -532,6 +540,100 @@ def delete_restaurant(id):
 
     return redirect('/admin/restaurants')
 
+# ================= Admin-View Menu Management =================
+
+@app.route('/admin/menu')
+def admin_menu():
+
+    if session.get('role') != 'admin':
+        return redirect('/dashboard')
+
+    cursor.execute("""
+        SELECT
+            m.item_id,
+            m.item_name,
+            m.price,
+            m.category,
+            r.name
+        FROM menu m
+        JOIN restaurants r
+        ON m.restaurant_id = r.restaurant_id
+        ORDER BY m.item_id
+    """)
+
+    items = cursor.fetchall()
+
+    return render_template(
+        'admin_menu.html',
+        items=items
+    )
+
+# ================= Admin-Add menu  =================
+
+@app.route('/admin/add-menu-item', methods=['GET', 'POST'])
+def add_menu_item():
+
+    if session.get('role') != 'admin':
+        return redirect('/dashboard')
+
+    if request.method == 'POST':
+
+        restaurant_id = request.form.get('restaurant_id')
+        item_name = request.form.get('item_name')
+        price = request.form.get('price')
+        category = request.form.get('category')
+
+        cursor.execute(
+            """
+            INSERT INTO menu
+            (restaurant_id,item_name,price,category)
+            VALUES(%s,%s,%s,%s)
+            """,
+            (restaurant_id,item_name,price,category)
+        )
+
+        db.commit()
+
+        item_id = cursor.lastrowid
+
+        image = request.files.get('image')
+
+        if image and image.filename != "":
+
+            image_path = os.path.join(
+                "static",
+                "uploads",
+                "menu",
+                str(restaurant_id),
+                f"{item_id}.jpg"
+            )
+
+            image.save(image_path)
+
+        return redirect('/admin/menu')
+
+    cursor.execute("""
+        SELECT restaurant_id,name
+        FROM restaurants
+        ORDER BY name
+    """)
+
+    restaurants = cursor.fetchall()
+
+    cursor.execute("""
+        SELECT DISTINCT category
+        FROM menu
+        WHERE category IS NOT NULL
+        ORDER BY category
+    """)
+
+    categories = cursor.fetchall()
+
+    return render_template(
+        'add_menu_item.html',
+        restaurants=restaurants,
+        categories=categories
+    )
 # ================= RUN =================
 if __name__ == '__main__':
     app.run(debug=True)
