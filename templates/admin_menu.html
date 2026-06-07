@@ -12,6 +12,7 @@
     <th>Restaurant</th>
     <th>Price</th>
     <th>Category</th>
+    <th>Action</th>
 </tr>
 
 {% for item in items %}
@@ -22,6 +23,17 @@
     <td>{{ item[4] }}</td>
     <td>₹{{ item[2] }}</td>
     <td>{{ item[3] }}</td>
+    <td>
+        <a href="/admin/edit-menu-item/{{ item[0] }}">
+            Edit
+        </a>
+        |
+
+        <a href="/admin/delete-menu-item/{{ item[0] }}"
+        onclick="return confirm('Delete this item?')">
+            Delete
+        </a>
+    </td>
 
 </tr>
 {% endfor %}

@@ -634,6 +634,109 @@ def add_menu_item():
         restaurants=restaurants,
         categories=categories
     )
+
+# ================= Edit Menu Items =================
+
+@app.route('/admin/edit-menu-item/<int:item_id>',
+           methods=['GET','POST'])
+def edit_menu_item(item_id):
+
+    if session.get('role') != 'admin':
+        return redirect('/dashboard')
+
+    if request.method == 'POST':
+
+        item_name = request.form.get('item_name')
+        price = request.form.get('price')
+        category = request.form.get('category')
+
+        cursor.execute("""
+            UPDATE menu
+            SET
+                item_name=%s,
+                price=%s,
+                category=%s
+            WHERE item_id=%s
+        """,
+        (
+            item_name,
+            price,
+            category,
+            item_id
+        ))
+
+        db.commit()
+
+        return redirect('/admin/menu')
+
+    cursor.execute("""
+        SELECT
+            item_id,
+            restaurant_id,
+            item_name,
+            price,
+            category
+        FROM menu
+        WHERE item_id=%s
+    """,
+    (item_id,))
+
+    item = cursor.fetchone()
+
+    cursor.execute("""
+        SELECT DISTINCT category
+        FROM menu
+        WHERE category IS NOT NULL
+        ORDER BY category
+    """)
+
+    categories = cursor.fetchall()
+
+    return render_template(
+        'edit_menu_item.html',
+        item=item,
+        categories=categories
+    )
+
+
+# ================= Delete Menu items =================
+@app.route('/admin/delete-menu-item/<int:item_id>')
+def delete_menu_item(item_id):
+
+    if session.get('role') != 'admin':
+        return redirect('/dashboard')
+
+    cursor.execute("""
+        SELECT restaurant_id
+        FROM menu
+        WHERE item_id=%s
+    """, (item_id,))
+
+    result = cursor.fetchone()
+
+    if result:
+
+        restaurant_id = result[0]
+
+        image_path = os.path.join(
+            "static",
+            "uploads",
+            "menu",
+            str(restaurant_id),
+            f"{item_id}.jpg"
+        )
+
+        if os.path.exists(image_path):
+            os.remove(image_path)
+
+        cursor.execute(
+            "DELETE FROM menu WHERE item_id=%s",
+            (item_id,)
+        )
+
+        db.commit()
+
+    return redirect('/admin/menu')
 # ================= RUN =================
 if __name__ == '__main__':
     app.run(debug=True)
