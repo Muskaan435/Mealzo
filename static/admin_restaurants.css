@@ -1,0 +1,235 @@
+/* =========================
+   PAGE
+========================= */
+
+.page-container{
+
+    padding:30px 40px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.page-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+}
+
+.page-header h1{
+
+    color:var(--primary);
+
+    font-size:2rem;
+
+    font-weight:700;
+}
+
+/* =========================
+   ADD BUTTON
+========================= */
+
+.add-btn{
+
+    text-decoration:none;
+
+    color:white;
+
+    background:rgb(52, 217, 19);
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:.35s ease;
+}
+
+.add-btn:hover{
+
+    transform:
+    translateY(-3px);
+
+    box-shadow:
+    var(--purple-glow);
+}
+
+/* =========================
+   TABLE CARD
+========================= */
+
+.table-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:var(--shadow);
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.admin-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+}
+
+.admin-table thead{
+
+    background:
+    linear-gradient(
+        135deg,
+        #6D28D9,
+        #8B5CF6
+    );
+
+    color:white;
+}
+
+.admin-table th{
+
+    padding:18px;
+
+    text-align:left;
+
+    font-weight:600;
+}
+
+.admin-table td{
+
+    padding:18px;
+
+    border-bottom:
+    1px solid #E5E7EB;
+}
+
+.admin-table tbody tr{
+
+    transition:.3s ease;
+}
+
+.admin-table tbody tr:hover{
+
+    background:#F5F3FF;
+}
+
+/* =========================
+   DELETE BUTTON
+========================= */
+
+.delete-btn{
+
+    text-decoration:none;
+
+    color:white;
+
+    background:#EF4444;
+
+    padding:8px 15px;
+
+    border-radius:8px;
+
+    transition:.3s ease;
+}
+
+.delete-btn:hover{
+
+    background:#DC2626;
+
+    box-shadow:var(--red-glow);
+}
+
+/* =========================
+   EDIT BUTTON
+========================= */
+
+.edit-btn{
+
+    text-decoration:none;
+
+    color:white;
+
+    background:#4338CA;
+
+    padding:8px 15px;
+
+    border-radius:8px;
+
+    margin-right:8px;
+
+    transition:.3s ease;
+    margin-right:15px;
+}
+
+.edit-btn:hover{
+
+    background:#6D28D9;
+
+    box-shadow:var(--indigo-glow);
+}
+
+.back-btn{
+
+    text-decoration:none;
+
+    color:white;
+
+    background:#4338CA;
+
+    padding:10px 16px;
+
+    border-radius:10px;
+
+    transition:.3s ease;
+}
+
+.back-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--indigo-glow);
+}
+
+.header-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.back-btn{
+
+    text-decoration:none;
+
+    color:white;
+
+    background:#4338CA;
+
+    padding:10px 16px;
+
+    border-radius:10px;
+
+    transition:.3s ease;
+}
+
+.back-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--indigo-glow);
+}

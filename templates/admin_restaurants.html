@@ -1,31 +1,86 @@
-<h1>Manage Restaurants</h1>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant Management</title>
 
-<a href="/admin/add-restaurant">
-    Add Restaurant
-</a>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin.css') }}">
 
-<table>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_restaurants.css') }}">
+</head>
+<body>
 
-<tr>
-<th>ID</th>
-<th>Name</th>
-<th>Location</th>
-<th>Action</th>
-</tr>
+<div class="page-container">
 
-{% for r in restaurants %}
-<tr>
-<td>{{ r[0] }}</td>
-<td>{{ r[1] }}</td>
-<td>{{ r[2] }}</td>
+    <div class="page-header">
+        <a href="/admin"
+           class="back-btn">
+            ← Dashboard
+        </a>
 
-<td>
-<a href="/admin/delete-restaurant/{{ r[0] }}">
-Delete
-</a>
-</td>
+        <h1>Restaurant Management</h1>
 
-</tr>
-{% endfor %}
+        <a href="/admin/add-restaurant"
+           class="add-btn">
 
-</table>
+            + Add Restaurant
+
+        </a>
+
+    </div>
+
+    <div class="table-card">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Restaurant Name</th>
+                    <th>Location</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for r in restaurants %}
+
+                <tr>
+
+                    <td>{{ r[0] }}</td>
+
+                    <td>{{ r[1] }}</td>
+
+                    <td>{{ r[2] }}</td>
+
+                    <td>
+                        <a href="/admin/edit-restaurant/{{ r[0] }}"
+                            class="edit-btn">
+                            Edit
+                        </a>
+                        <a href="/admin/delete-restaurant/{{ r[0] }}"
+                           class="delete-btn"
+                           onclick="return confirm('Delete this restaurant?')">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

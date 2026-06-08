@@ -427,22 +427,73 @@ def admin():
     if session.get('role') != 'admin':
         return redirect('/dashboard')
 
+    # Cards
     cursor.execute("SELECT COUNT(*) FROM users")
     total_users = cursor.fetchone()[0]
 
     cursor.execute("SELECT COUNT(*) FROM restaurants")
     total_restaurants = cursor.fetchone()[0]
 
+    cursor.execute("SELECT COUNT(*) FROM menu")
+    total_menu_items = cursor.fetchone()[0]
+
     cursor.execute("SELECT COUNT(*) FROM orders")
     total_orders = cursor.fetchone()[0]
+
+    # Most Ordered Item
+    cursor.execute("""
+        SELECT
+            m.item_name,
+            SUM(oi.quantity) AS total
+        FROM order_items oi
+        JOIN menu m
+        ON oi.item_id = m.item_id
+        GROUP BY m.item_id
+        ORDER BY total DESC
+        LIMIT 3
+    """)
+    top_items = cursor.fetchall()
+
+    # Top Restaurants
+    cursor.execute("""
+        SELECT
+            r.name,
+            SUM(oi.quantity) AS total
+        FROM order_items oi
+        JOIN menu m
+        ON oi.item_id = m.item_id
+        JOIN restaurants r
+        ON m.restaurant_id = r.restaurant_id
+        GROUP BY r.restaurant_id
+        ORDER BY total DESC
+        LIMIT 3
+    """)
+    top_restaurants = cursor.fetchall()
+
+    # Top Categories
+    cursor.execute("""
+        SELECT
+            m.category,
+            SUM(oi.quantity) AS total
+        FROM order_items oi
+        JOIN menu m
+        ON oi.item_id = m.item_id
+        GROUP BY m.category
+        ORDER BY total DESC
+        LIMIT 3
+    """)
+    top_categories = cursor.fetchall()
 
     return render_template(
         'admin.html',
         users=total_users,
         restaurants=total_restaurants,
-        orders=total_orders
+        menu_items=total_menu_items,
+        orders=total_orders,
+        top_items=top_items,
+        top_restaurants=top_restaurants,
+        top_categories=top_categories
     )
-
 # ================= admin-Restraunt =================
 @app.route('/admin/restaurants')
 def admin_restaurants():
@@ -644,6 +695,20 @@ def edit_menu_item(item_id):
     if session.get('role') != 'admin':
         return redirect('/dashboard')
 
+    cursor.execute("""
+        SELECT
+            item_id,
+            restaurant_id,
+            item_name,
+            price,
+            category
+        FROM menu
+        WHERE item_id=%s
+    """,
+    (item_id,))
+
+    item = cursor.fetchone()
+
     if request.method == 'POST':
 
         item_name = request.form.get('item_name')
@@ -665,23 +730,25 @@ def edit_menu_item(item_id):
             item_id
         ))
 
+        image = request.files.get('image')
+
+        if image and image.filename != "":
+
+            restaurant_id = item[1]
+
+            image_path = os.path.join(
+                "static",
+                "uploads",
+                "menu",
+                str(restaurant_id),
+                f"{item_id}.jpg"
+            )
+
+            image.save(image_path)
+
         db.commit()
 
         return redirect('/admin/menu')
-
-    cursor.execute("""
-        SELECT
-            item_id,
-            restaurant_id,
-            item_name,
-            price,
-            category
-        FROM menu
-        WHERE item_id=%s
-    """,
-    (item_id,))
-
-    item = cursor.fetchone()
 
     cursor.execute("""
         SELECT DISTINCT category
@@ -697,7 +764,62 @@ def edit_menu_item(item_id):
         item=item,
         categories=categories
     )
+# ================= EDIT RESTAURANTS ================
 
+@app.route('/admin/edit-restaurant/<int:id>',
+           methods=['GET','POST'])
+def edit_restaurant(id):
+
+    if session.get('role') != 'admin':
+        return redirect('/dashboard')
+
+    if request.method == 'POST':
+
+        name = request.form.get('name')
+        location = request.form.get('location')
+
+        cursor.execute(
+            """
+            UPDATE restaurants
+            SET name=%s,
+                location=%s
+            WHERE restaurant_id=%s
+            """,
+            (name, location, id)
+        )
+
+        image = request.files.get('image')
+
+        if image and image.filename != "":
+
+            image_path = os.path.join(
+                "static",
+                "uploads",
+                "restaurants",
+                f"{id}.jpg"
+            )
+
+            image.save(image_path)
+
+        db.commit()
+
+        return redirect('/admin/restaurants')
+
+    cursor.execute(
+        """
+        SELECT *
+        FROM restaurants
+        WHERE restaurant_id=%s
+        """,
+        (id,)
+    )
+
+    restaurant = cursor.fetchone()
+
+    return render_template(
+        'edit_restaurant.html',
+        restaurant=restaurant
+    )
 
 # ================= Delete Menu items =================
 @app.route('/admin/delete-menu-item/<int:item_id>')

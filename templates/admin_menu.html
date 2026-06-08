@@ -1,41 +1,103 @@
-<h1>Menu Management</h1>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu Management</title>
 
-<a href="/admin/add-menu-item">
-    + Add Menu Item
-</a>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin.css') }}">
 
-<table>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_restaurants.css') }}">
+</head>
+<body>
 
-<tr>
-    <th>ID</th>
-    <th>Item</th>
-    <th>Restaurant</th>
-    <th>Price</th>
-    <th>Category</th>
-    <th>Action</th>
-</tr>
+<div class="page-container">
 
-{% for item in items %}
-<tr>
+    <div class="page-header">
 
-    <td>{{ item[0] }}</td>
-    <td>{{ item[1] }}</td>
-    <td>{{ item[4] }}</td>
-    <td>₹{{ item[2] }}</td>
-    <td>{{ item[3] }}</td>
-    <td>
-        <a href="/admin/edit-menu-item/{{ item[0] }}">
-            Edit
+        
+
+            <a href="/admin"
+               class="back-btn">
+                ← Dashboard
+            </a>
+
+            <h1>Menu Management</h1>
+
+        
+
+        <a href="/admin/add-menu-item"
+           class="add-btn">
+
+            + Add Menu Item
+
         </a>
-        |
 
-        <a href="/admin/delete-menu-item/{{ item[0] }}"
-        onclick="return confirm('Delete this item?')">
-            Delete
-        </a>
-    </td>
+    </div>
 
-</tr>
-{% endfor %}
+    <div class="table-card">
 
-</table>
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Item</th>
+                    <th>Restaurant</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in items %}
+
+                <tr>
+
+                    <td>{{ item[0] }}</td>
+
+                    <td>{{ item[1] }}</td>
+
+                    <td>{{ item[4] }}</td>
+
+                    <td>₹{{ item[2] }}</td>
+
+                    <td>{{ item[3] }}</td>
+
+                    <td>
+
+                        <a href="/admin/edit-menu-item/{{ item[0] }}"
+                           class="edit-btn">
+
+                            Edit
+
+                        </a>
+
+                        <a href="/admin/delete-menu-item/{{ item[0] }}"
+                           class="delete-btn"
+                           onclick="return confirm('Delete this item?')">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,39 +1,115 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Mealzo Admin</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='styles.css') }}">
+    <title>Mealzo Admin Dashboard</title>
+
+     <link rel="stylesheet"
+        href="{{ url_for('static', filename='admin.css') }}">
 </head>
 <body>
+    <div class="admin-header">
 
-<h1>Mealzo Admin Dashboard</h1>
+    <h1>Mealzo Admin Dashboard</h1>
 
-<div class="cards">
+    <a href="/logout" class="logout-btn">
+        Logout
+    </a>
 
-    <div class="card">
+</div>
+
+
+<div class="stats-grid">
+
+    <div class="stat-card">
         <h2>{{ users }}</h2>
-        <p>Total Users</p>
+        <p>Users</p>
     </div>
 
-    <div class="card">
+    <div class="stat-card">
         <h2>{{ restaurants }}</h2>
         <p>Restaurants</p>
     </div>
 
-    <div class="card">
+    <div class="stat-card">
+        <h2>{{ menu_items }}</h2>
+        <p>Menu Items</p>
+    </div>
+
+    <div class="stat-card">
         <h2>{{ orders }}</h2>
         <p>Orders</p>
     </div>
 
 </div>
 
-<a href="/admin/restaurants">
-    Manage Restaurants
-</a><br>
-<a href="/admin/menu">
-    Menu Management
-</a>
 
+<h2 class="section-title">
+    System Insights
+</h2>
+
+
+<div class="analytics-grid">
+
+    <div class="analytics-card">
+
+        <h3>Most Ordered</h3>
+
+        {% for item in top_items %}
+            <p>{{ item[0] }}
+                ({{ item[1] }})
+            </p>
+        {% endfor %}
+
+    </div>
+
+    <div class="analytics-card">
+
+        <h3>Top Restaurants</h3>
+
+        {% for restaurant in top_restaurants %}
+            <p>{{ restaurant[0] }}
+                ({{ restaurant[1] }})
+            </p>
+        {% endfor %}
+
+    </div>
+
+    <div class="analytics-card">
+
+        <h3>Top Categories</h3>
+
+        {% for category in top_categories %}
+            <p>{{ category[0] }}
+                ({{ category[1] }})
+            </p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<h2 class="section-title">
+    Quick Actions
+</h2>
+
+
+<div class="actions-grid">
+
+    <a href="/admin/restaurants"
+       class="action-card">
+
+        <h3>Manage Restaurants</h3>
+
+    </a>
+
+    <a href="/admin/menu"
+       class="action-card">
+
+        <h3>Menu Management</h3>
+
+    </a>
+
+</div>
 </body>
 </html>

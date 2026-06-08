@@ -2,37 +2,82 @@
 <html>
 <head>
     <title>Add Restaurant</title>
+
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='styles.css') }}">
+          href="{{ url_for('static', filename='admin.css') }}">
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='admin_restaurants.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_forms.css') }}">
 </head>
 <body>
 
-<h1>Add Restaurant</h1>
+<div class="form-page">
 
-<form method="POST" enctype="multipart/form-data">
+    <div class="form-header">
 
-    <input
-        type="text"
-        name="name"
-        placeholder="Restaurant Name"
-        required>
+        <a href="/admin/restaurants"
+           class="back-btn">
+            ← Restaurant
+        </a>
 
-    <input
-        type="text"
-        name="location"
-        placeholder="Location"
-        required>
+        <h1>Add Restaurant</h1>
 
-    <input
-        type="file"
-        name="image"
-        accept="image/*"
-        required>
+    </div>
 
-    <button type="submit">
-        Add Restaurant
-    </button>
+    <div class="form-card">
 
-</form>
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+
+                <label>Restaurant Name</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter Restaurant Name"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Location</label>
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Enter Location"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Restaurant Image</label>
+
+                <input
+                    type="file"
+                    name="image"
+                    accept="image/*"
+                    required>
+
+            </div>
+
+            <button type="submit"
+                    class="submit-btn">
+
+                Add Restaurant
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
 </body>
 </html>
