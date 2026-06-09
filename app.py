@@ -154,6 +154,8 @@ def login():
 
             if user[2] == "admin":
                 return redirect('/admin')
+            if user[2] == "management":
+                return redirect('/management')
 
             return redirect('/dashboard')
         else:
@@ -859,6 +861,53 @@ def delete_menu_item(item_id):
         db.commit()
 
     return redirect('/admin/menu')
+
+
+# ================= MANAGEMENT =================
+@app.route('/management')
+def management():
+
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    if session.get('role') != 'management':
+        return redirect('/dashboard')
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM orders
+        WHERE status='Pending'
+    """)
+    pending = cursor.fetchone()[0]
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM orders
+        WHERE status='Preparing'
+    """)
+    preparing = cursor.fetchone()[0]
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM orders
+        WHERE status='Out for Delivery'
+    """)
+    out_for_delivery = cursor.fetchone()[0]
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM orders
+        WHERE status='Delivered'
+    """)
+    delivered = cursor.fetchone()[0]
+
+    return render_template(
+        'management.html',
+        pending=pending,
+        preparing=preparing,
+        out_for_delivery=out_for_delivery,
+        delivered=delivered
+    )
 # ================= RUN =================
 if __name__ == '__main__':
     app.run(debug=True)
