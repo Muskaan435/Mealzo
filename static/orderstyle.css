@@ -62,7 +62,7 @@ body {
     color: var(--text-light);
 }
 
-.order-card span {
+.order-card p > span:first-child {
     font-weight: bold;
     color: var(--primary);
 }
@@ -113,7 +113,6 @@ body {
 
 /* ================= TEXT ON HOVER ================= */
 .order-card:hover p,
-.order-card:hover span,
 .order-card:hover .item-row,
 .order-card:hover .single-item,
 .order-card:hover .total {
@@ -128,4 +127,38 @@ body {
     gap: 30px;
     padding: 20px;
     margin-top: 40px; /* 🔥 This pushes all the cards beautifully down the page! */
+}
+.status-pending,
+.status-preparing,
+.status-delivery,
+.status-delivered{
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    display:inline-block;
+}
+.status-pending{
+    color:#EAB308;
+    background:#FEF3C7;
+    font-weight:700;
+}
+
+.status-preparing{
+    color:#F97316;
+    background:#FFEDD5;
+    font-weight:700;
+}
+
+.status-delivery{
+    color:#3B82F6;
+    background:#DBEAFE;
+    font-weight:700;
+}
+
+.status-delivered{
+    color:#22C55E;
+    background:#DCFCE7;
+    font-weight:700;
 }

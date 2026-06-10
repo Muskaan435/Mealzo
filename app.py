@@ -270,7 +270,7 @@ def order(item_id):
 
         # CREATE ORDER
         cursor.execute(
-            "INSERT INTO orders (user_id) VALUES (%s)",
+            "INSERT INTO orders (user_id,status) VALUES (%s,'Pending')",
             (user_id,)
         )
         db.commit()
@@ -309,7 +309,7 @@ def place_order():
 
         # ✅ CREATE ORDER
         cursor.execute(
-            "INSERT INTO orders (user_id) VALUES (%s)",
+            "INSERT INTO orders (user_id,status) VALUES (%s,'Pending')",
             (user_id,)
         )
         db.commit()
@@ -341,6 +341,7 @@ def place_order():
     except Exception as e:
         print("Cart Order Error:", e)
         return {"message": "Something went wrong"}, 500
+    
 # ================= RECIPE =================
 @app.route('/recipe/<int:order_id>')
 def recipe(order_id):
@@ -354,7 +355,9 @@ def recipe(order_id):
         recipes = json.load(file)
 
     return render_template('recipe.html', recipes=recipes)
-# ================= VIEW ORDERS =================
+
+
+# ================= VIEW PREVIOUS ORDERS =================
 @app.route('/orders')
 def orders():
     if 'user_id' not in session:
@@ -367,7 +370,8 @@ def orders():
             o.order_id AS order_id,
             GROUP_CONCAT(m.item_name) AS items,
             GROUP_CONCAT(oi.quantity) AS qtys,
-            SUM(m.price * oi.quantity) AS total
+            SUM(m.price * oi.quantity) AS total,
+            o.status
         FROM orders o
         JOIN order_items oi ON o.order_id = oi.order_id
         JOIN menu m ON oi.item_id = m.item_id
@@ -872,6 +876,13 @@ def management():
 
     if session.get('role') != 'management':
         return redirect('/dashboard')
+    
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM orders
+    """)
+
+    total_orders = cursor.fetchone()[0]
 
     cursor.execute("""
         SELECT COUNT(*)
@@ -903,11 +914,94 @@ def management():
 
     return render_template(
         'management.html',
+        total_orders=total_orders,
         pending=pending,
         preparing=preparing,
         out_for_delivery=out_for_delivery,
         delivered=delivered
     )
+
+# ================= MANAGEMENT Orders Page =================
+@app.route('/management/orders')
+def management_orders():
+
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    if session.get('role') != 'management':
+        return redirect('/dashboard')
+
+    cursor.execute("""
+        SELECT
+            o.order_id,
+            u.name,
+            GROUP_CONCAT(
+                CONCAT(
+                    m.item_name,
+                    ' (',
+                    oi.quantity,
+                    ')'
+                )
+                SEPARATOR ', '
+            ) AS items,
+            o.order_date,
+            o.status
+
+        FROM orders o
+
+        JOIN users u
+            ON o.user_id = u.user_id
+
+        JOIN order_items oi
+            ON o.order_id = oi.order_id
+
+        JOIN menu m
+            ON oi.item_id = m.item_id
+
+        GROUP BY
+            o.order_id
+
+        ORDER BY
+            o.order_id DESC
+    """)
+
+    orders = cursor.fetchall()
+
+    return render_template(
+        'management_orders.html',
+        orders=orders
+    )
+
+# ================= Management order status updation =================
+@app.route('/management/update-order/<int:order_id>',
+           methods=['POST'])
+def update_order_status(order_id):
+
+    if session.get('role') != 'management':
+        return redirect('/dashboard')
+
+    status = request.form.get('status')
+
+    allowed_status = [
+        "Pending",
+        "Preparing",
+        "Out for Delivery",
+        "Delivered"
+    ]
+
+    if status not in allowed_status:
+        return redirect('/management/orders')
+
+    cursor.execute("""
+        UPDATE orders
+        SET status=%s
+        WHERE order_id=%s
+    """,
+    (status, order_id))
+
+    db.commit()
+
+    return redirect('/management/orders')
 # ================= RUN =================
 if __name__ == '__main__':
     app.run(debug=True)

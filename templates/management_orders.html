@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_restaurants.css') }}">
+</head>
+<body>
+
+<div class="page-container">
+
+    <div class="page-header">
+
+        <a href="/management"
+           class="back-btn">
+            ← Dashboard
+        </a>
+
+        <h1>Order Management</h1>
+
+        <div></div>
+
+    </div>
+
+    <div class="table-card">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+
+                <tr>
+
+                    <td>#{{ order[0] }}</td>
+
+                    <td>{{ order[1] }}</td>
+                    <td>{{ order[2] }}</td>
+
+                    <td>{{ order[3] }}</td>
+
+                    <td>{{ order[4] }}</td>
+
+                    <td>
+
+                        <form action="/management/update-order/{{ order[0] }}"
+                              method="POST"
+                              style="display:flex; gap:10px;">
+
+                            <select name="status">
+
+                                <option value="Pending"
+                                    {% if order[3] == 'Pending' %}
+                                    selected
+                                    {% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="Preparing"
+                                    {% if order[3] == 'Preparing' %}
+                                    selected
+                                    {% endif %}>
+                                    Preparing
+                                </option>
+
+                                <option value="Out for Delivery"
+                                    {% if order[3] == 'Out for Delivery' %}
+                                    selected
+                                    {% endif %}>
+                                    Out for Delivery
+                                </option>
+
+                                <option value="Delivered"
+                                    {% if order[3] == 'Delivered' %}
+                                    selected
+                                    {% endif %}>
+                                    Delivered
+                                </option>
+
+                            </select>
+
+                            <button type="submit"
+                                    class="edit-btn">
+
+                                Update
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -3,17 +3,17 @@
 <head>
     <title>Management Dashboard</title>
 </head>
-<body>
+    <body>
+        <h1>Management Dashboard</h1>
+        <p>Total Orders: {{ total_orders }}</p>
+        <p>Pending: {{ pending }}</p>
+        <p>Preparing: {{ preparing }}</p>
+        <p>Out For Delivery: {{ out_for_delivery }}</p>
+        <p>Delivered: {{ delivered }}</p>
+        <br>
+        <a href="/management/orders">
+            Order Management
+        </a>
 
-<h1>Management Dashboard</h1>
-
-<p>Pending: {{ pending }}</p>
-
-<p>Preparing: {{ preparing }}</p>
-
-<p>Out For Delivery: {{ out_for_delivery }}</p>
-
-<p>Delivered: {{ delivered }}</p>
-
-</body>
+    </body>
 </html>

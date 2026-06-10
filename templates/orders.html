@@ -43,7 +43,13 @@
         {% endif %}
 
         <p class="total">Total: ₹{{ order[3] }}</p>
+        <p style="margin-top:12px;">
+            <span class="status-label">Status:</span>
 
+            <span class="{% if order[4]=='Pending' %}status-pending{% elif order[4]=='Preparing' %}status-preparing{% elif order[4]=='Out for Delivery' %}status-delivery{% elif order[4]=='Delivered' %}status-delivered{% endif %}">
+                {{ order[4] }}
+            </span>
+        </p>
     </div>
 {% endfor %}
 </div>
