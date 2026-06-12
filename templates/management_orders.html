@@ -65,28 +65,28 @@
                             <select name="status">
 
                                 <option value="Pending"
-                                    {% if order[3] == 'Pending' %}
+                                    {% if order[4] == 'Pending' %}
                                     selected
                                     {% endif %}>
                                     Pending
                                 </option>
 
                                 <option value="Preparing"
-                                    {% if order[3] == 'Preparing' %}
+                                    {% if order[4] == 'Preparing' %}
                                     selected
                                     {% endif %}>
                                     Preparing
                                 </option>
 
                                 <option value="Out for Delivery"
-                                    {% if order[3] == 'Out for Delivery' %}
+                                    {% if order[4] == 'Out for Delivery' %}
                                     selected
                                     {% endif %}>
                                     Out for Delivery
                                 </option>
 
                                 <option value="Delivered"
-                                    {% if order[3] == 'Delivered' %}
+                                    {% if order[4] == 'Delivered' %}
                                     selected
                                     {% endif %}>
                                     Delivered

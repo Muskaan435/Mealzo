@@ -2,18 +2,83 @@
 <html>
 <head>
     <title>Management Dashboard</title>
-</head>
-    <body>
-        <h1>Management Dashboard</h1>
-        <p>Total Orders: {{ total_orders }}</p>
-        <p>Pending: {{ pending }}</p>
-        <p>Preparing: {{ preparing }}</p>
-        <p>Out For Delivery: {{ out_for_delivery }}</p>
-        <p>Delivered: {{ delivered }}</p>
-        <br>
-        <a href="/management/orders">
-            Order Management
-        </a>
 
-    </body>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin.css') }}">
+    <style>
+        .management-stats-grid{
+            display:grid;
+            grid-template-columns:repeat(5,1fr);
+            gap:20px;
+            margin-bottom:25px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-header">
+
+    <h1>⚙️ Mealzo Management Dashboard</h1>
+
+    <a href="/logout"
+       class="logout-btn">
+
+        Logout
+
+    </a>
+
+</div>
+
+<div class="management-stats-grid">
+
+    <div class="stat-card">
+        <h2>{{ total_orders }}</h2>
+        <p>Total Orders</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ pending }}</h2>
+        <p>Pending</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ preparing }}</h2>
+        <p>Preparing</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ out_for_delivery }}</h2>
+        <p>Out For Delivery</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ delivered }}</h2>
+        <p>Delivered</p>
+    </div>
+
+</div>
+
+<h2 class="section-title">
+    Quick Actions
+</h2>
+
+<div class="actions-grid">
+
+    <a href="/management/orders"
+       class="action-card">
+
+        <h3>📦 Order Management</h3>
+
+    </a>
+
+    <a href="/management/stock"
+       class="action-card">
+
+        <h3>📦 Stock Management</h3>
+
+    </a>
+
+</div>
+
+</body>
 </html>

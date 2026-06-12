@@ -1002,6 +1002,56 @@ def update_order_status(order_id):
     db.commit()
 
     return redirect('/management/orders')
+
+# ================= STOCK MANAGEMENT =================
+@app.route('/management/stock')
+def management_stock():
+
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    if session.get('role') != 'management':
+        return redirect('/dashboard')
+
+    cursor.execute("""
+        SELECT
+            item_id,
+            item_name,
+            category,
+            stock
+        FROM menu
+        ORDER BY item_name
+    """)
+
+    items = cursor.fetchall()
+
+    return render_template(
+        'management_stock.html',
+        items=items
+    )
+
+# ================= UPDATE STOCK =================
+@app.route('/management/update-stock/<int:item_id>',
+           methods=['POST'])
+def update_stock(item_id):
+
+    if session.get('role') != 'management':
+        return redirect('/dashboard')
+
+    stock = request.form.get('stock')
+
+    cursor.execute("""
+        UPDATE menu
+        SET stock=%s
+        WHERE item_id=%s
+    """,
+    (stock, item_id))
+
+    db.commit()
+
+    return redirect('/management/stock')
+
+
 # ================= RUN =================
 if __name__ == '__main__':
     app.run(debug=True)
