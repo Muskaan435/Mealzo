@@ -5,90 +5,59 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='admin.css') }}">
-
     <link rel="stylesheet"
           href="{{ url_for('static', filename='admin_restaurants.css') }}">
 </head>
 <body>
-
-<div class="page-container">
-
-    <div class="page-header">
-
-        <a href="/management"
-           class="back-btn">
-            ← Dashboard
-        </a>
-
-        <h1>Stock Management</h1>
-
-        <div></div>
-
+    <div class="page-container">
+        <div class="page-header">
+            <a href="/management"
+            class="back-btn">
+                ← Dashboard
+            </a>
+            <h1>Stock Management</h1>
+            <div></div>
+        </div>
+        <div class="table-card">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>Category</th>
+                        <th>Current Stock</th>
+                        <th>Update Stock</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ item[0] }}</td>
+                        <td>{{ item[1] }}</td>
+                        <td>{{ item[2] }}</td>
+                        <td>{{ item[3] }}</td>
+                        <td>
+                            <form action="/management/update-stock/{{ item[0] }}"
+                                method="POST"
+                                style="display:flex; gap:10px;">
+                                <input
+                                    type="number"
+                                    name="stock"
+                                    value="{{ item[3] }}"
+                                    min="0"
+                                    style="width:80px;">
+                                <button type="submit"
+                                        class="edit-btn">
+                                    Update
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
-
-    <div class="table-card">
-
-        <table class="admin-table">
-
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Item</th>
-                    <th>Category</th>
-                    <th>Current Stock</th>
-                    <th>Update Stock</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                {% for item in items %}
-
-                <tr>
-
-                    <td>{{ item[0] }}</td>
-
-                    <td>{{ item[1] }}</td>
-
-                    <td>{{ item[2] }}</td>
-
-                    <td>{{ item[3] }}</td>
-
-                    <td>
-
-                        <form action="/management/update-stock/{{ item[0] }}"
-                            method="POST"
-                            style="display:flex; gap:10px;">
-
-                            <input
-                                type="number"
-                                name="stock"
-                                value="{{ item[3] }}"
-                                min="0"
-                                style="width:80px;">
-
-                            <button type="submit"
-                                    class="edit-btn">
-
-                                Update
-
-                            </button>
-
-                        </form>
-
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div>
 
 </body>
 </html>

@@ -281,6 +281,13 @@ def order(item_id):
             "INSERT INTO order_items (order_id, item_id, quantity) VALUES (%s, %s, %s)",
             (order_id, item_id, 1)
         )
+        # REDUCE STOCK
+        cursor.execute("""
+            UPDATE menu
+            SET stock = stock - 1
+            WHERE item_id = %s
+        """,
+        (item_id,))
         db.commit()
 
         return {"message": "Order placed successfully"}
@@ -330,6 +337,12 @@ def place_order():
                 "INSERT INTO order_items (order_id, item_id, quantity) VALUES (%s, %s, %s)",
                 (order_id, item_id, qty)
             )
+            cursor.execute("""
+                UPDATE menu
+                SET stock = stock - %s
+                WHERE item_id = %s
+            """,
+            (qty, item_id))
 
         db.commit()
 
