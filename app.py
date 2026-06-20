@@ -268,12 +268,28 @@ def order(item_id):
 
         user_id = session['user_id']
 
+        # ✅ STOCK VALIDATION
+        cursor.execute("""
+            SELECT stock
+            FROM menu
+            WHERE item_id=%s
+        """,
+        (item_id,))
+
+        stock = cursor.fetchone()[0]
+
+        if stock < 1:
+            return {
+                "message": "Item Out Of Stock"
+            }, 400
+
         # CREATE ORDER
         cursor.execute(
             "INSERT INTO orders (user_id,status) VALUES (%s,'Pending')",
             (user_id,)
         )
         db.commit()
+
         order_id = cursor.lastrowid
 
         # ADD ITEM
@@ -281,6 +297,7 @@ def order(item_id):
             "INSERT INTO order_items (order_id, item_id, quantity) VALUES (%s, %s, %s)",
             (order_id, item_id, 1)
         )
+
         # REDUCE STOCK
         cursor.execute("""
             UPDATE menu
@@ -288,6 +305,7 @@ def order(item_id):
             WHERE item_id = %s
         """,
         (item_id,))
+
         db.commit()
 
         return {"message": "Order placed successfully"}
@@ -295,26 +313,51 @@ def order(item_id):
     except Exception as e:
         print("Order Error:", e)
         return {"message": "Something went wrong"}, 500
-
-
+    
 # ================= CART ORDER =================
 @app.route('/place_order', methods=['POST'])
 def place_order():
     try:
-        # ✅ LOGIN CHECK
+        # LOGIN CHECK
         if 'user_id' not in session:
             return {"message": "Not logged in"}, 401
 
         data = request.get_json()
         cart = data.get('cart')
 
-        # ✅ EMPTY CART CHECK
+        # EMPTY CART CHECK
         if not cart or len(cart) == 0:
             return {"message": "Cart is empty"}, 400
 
         user_id = session['user_id']
 
-        # ✅ CREATE ORDER
+        # GROUP ITEMS (quantity count)
+        grouped = {}
+
+        for item in cart:
+            if item['id'] not in grouped:
+                grouped[item['id']] = 1
+            else:
+                grouped[item['id']] += 1
+
+        # ✅ STOCK VALIDATION
+        for item_id, qty in grouped.items():
+
+            cursor.execute("""
+                SELECT stock
+                FROM menu
+                WHERE item_id=%s
+            """,
+            (item_id,))
+
+            stock = cursor.fetchone()[0]
+
+            if stock < qty:
+                return {
+                    "message": "Some items are out of stock"
+                }, 400
+
+        # CREATE ORDER
         cursor.execute(
             "INSERT INTO orders (user_id,status) VALUES (%s,'Pending')",
             (user_id,)
@@ -323,20 +366,14 @@ def place_order():
 
         order_id = cursor.lastrowid
 
-        # ✅ GROUP ITEMS (quantity count)
-        grouped = {}
-        for item in cart:
-            if item['id'] not in grouped:
-                grouped[item['id']] = 1
-            else:
-                grouped[item['id']] += 1
-
-        # ✅ INSERT ITEMS WITH QUANTITY
+        # INSERT ITEMS WITH QUANTITY
         for item_id, qty in grouped.items():
+
             cursor.execute(
                 "INSERT INTO order_items (order_id, item_id, quantity) VALUES (%s, %s, %s)",
                 (order_id, item_id, qty)
             )
+
             cursor.execute("""
                 UPDATE menu
                 SET stock = stock - %s

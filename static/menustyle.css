@@ -283,3 +283,32 @@ h2 {
         align-items: flex-start;
     }
 }
+
+.available{
+
+    color:#22C55E;
+
+    font-weight:600;
+
+    margin-top:5px;
+}
+
+.out-stock{
+
+    color:#EF4444;
+
+    font-weight:600;
+
+    margin-top:5px;
+}
+
+.out-stock-btn{
+
+    width:100%;
+
+    background:#EF4444;
+
+    cursor:not-allowed;
+
+    opacity:.8;
+}
